@@ -17,8 +17,8 @@ export class Order {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column({ nullable: true })
-  buyId: string;
+  @Column({ nullable: true, name: 'buyerId' })
+  buyerId: string;
 
   @Column({ nullable: true })
   buyerName: string;
@@ -26,7 +26,7 @@ export class Order {
   @Column({ nullable: true })
   product_name: string;
 
-  @Column({ nullable: true })
+  @Column({ default: 0 })
   quantity: number;
 
   @Column({ type: 'enum', enum: StatusEnum, default: StatusEnum.PENDING })
@@ -44,8 +44,8 @@ export class Order {
   )
   analyzed_message: AnalyzedMessage;
 
-  @ManyToOne(() => Buyer, (buyer) => buyer.order)
-  buyer: Buyer;
+  // @ManyToOne(() => Buyer, (buyer) => buyer.order)
+  // buyer: Buyer;
 
   @ManyToOne(() => SocialPage, (page) => page.id)
   page: SocialPage;

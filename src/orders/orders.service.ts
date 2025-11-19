@@ -14,8 +14,9 @@ export class OrdersService {
 
   async create(createOrderDto: CreateOrderDto) {
     const newOrder = this.orderRepo.create(createOrderDto);
+    console.log(newOrder);
 
-    return await this.orderRepo.save(newOrder);
+    return await this.orderRepo.insert(newOrder);
   }
 
   async findAll() {
@@ -38,7 +39,7 @@ export class OrdersService {
   }
 
   async findByBuyerId(buyerId: string) {
-    const orders = await this.orderRepo.find({ where: { buyId: buyerId } });
+    const orders = await this.orderRepo.find({ where: { buyerId: buyerId } });
 
     if (!orders) {
       throw new HttpException('Order with buyerID ${id} is not found', 404);

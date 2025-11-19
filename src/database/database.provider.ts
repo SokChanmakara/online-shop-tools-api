@@ -66,7 +66,8 @@ export function getDatabaseConfig(): TypeOrmModuleOptions {
       TelegramBotSettingEntity,
     ],
     // Set synchronize to true for development only. NEVER use true in production!
-    synchronize: process.env.NODE_ENV !== 'production',
+    // synchronize: process.env.NODE_ENV !== 'production',
+    synchronize: true,
     logging: process.env.NODE_ENV === 'development',
     ssl:
       process.env.NODE_ENV === 'production'

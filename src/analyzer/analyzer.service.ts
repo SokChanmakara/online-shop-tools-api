@@ -146,6 +146,7 @@ export class AnalyzerService {
           quantity: analysis.quantity,
         };
 
+        console.log(analysis);
         await this.analyzedDataService.create(createAnalyzedDataDto);
         await this.orderService.create(createOrderDto);
 

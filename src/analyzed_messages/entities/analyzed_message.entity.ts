@@ -43,7 +43,7 @@ export class AnalyzedMessage {
   // @Column({ type: 'text', array: true, nullable: true })
   // keywords: string[];
 
-  @Column({ nullable: true })
+  @Column({ nullable: true, type: 'text' })
   buyerId: string;
 
   @Column({ nullable: true })

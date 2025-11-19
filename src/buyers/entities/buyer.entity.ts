@@ -36,6 +36,6 @@ export class Buyer {
   @OneToMany(() => FbMessage, (fbMessages) => fbMessages.buyer)
   fbMessages: FbMessage[];
 
-  @OneToMany(() => Order, (order) => order.buyer)
-  order: Order[];
+  // @OneToMany(() => Order, (order) => order.buyer)
+  // order: Order[];
 }
