@@ -29,7 +29,23 @@ export class TelegramBotService {
 
     @Inject(OLLAMA_SERVICE)
     private readonly ollama: OllamaAiService,
-  ) { }
+  ) {
+    console.log('🚀 TelegramBotService initialized');
+    this.initializeBot();
+  }
+
+  private async initializeBot() {
+    try {
+      const botInfo = await this.bot.telegram.getMe();
+      console.log('✅ Telegram Bot Connected:', {
+        id: botInfo.id,
+        username: botInfo.username,
+        name: botInfo.first_name
+      });
+    } catch (error) {
+      console.error('❌ Failed to connect to Telegram Bot:', error);
+    }
+  }
 
   create() {
     return 'This action adds a new telegramBot';

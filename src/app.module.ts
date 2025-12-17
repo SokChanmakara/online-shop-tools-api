@@ -50,15 +50,11 @@ import { ScheduleModule } from '@nestjs/schedule'
         token: process.env.SHOPPIO_BOT_TOKEN?.toString() || '',
         middlewares: [telegrafSessionMiddleware],
         include: [TelegramBotModule],
-        // options: {
-        //   handlerTimeout: 1,
-        // }
-        // launchOptions: {
-        //   webhook: {
-        //     domain: process.env.BACKEND_HOST?.toString() || "",
-        //     path: ''
-        //   }
-        // }
+        launchOptions: {
+          // Use long polling instead of webhook for local development
+          // Comment out the webhook section to enable polling
+          dropPendingUpdates: false, // Set to true to skip old pending updates
+        }
       }),
     }),
     OllamaAiModule.register({

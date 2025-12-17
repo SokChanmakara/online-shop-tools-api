@@ -2,7 +2,7 @@
 
 
 import { Command, Ctx, Hears, Start, Update, Sender, InjectBot, On, Message, Next } from 'nestjs-telegraf';
-import { BOT_AI, WIZARD_SCENE_ID } from './telegram_bot.constants';
+import { BOT_AI, SHOPPIO_BOT_NAME, WIZARD_SCENE_ID } from './telegram_bot.constants';
 import { Context } from './interface/context.interface';
 import { UpdateType } from './decorator/update_type.decorator';
 import { UpdateType as TelegrafUpdateType } from 'node_modules/telegraf/typings/telegram-types';
@@ -31,7 +31,10 @@ export class TelegramBotUpdate {
         @InjectRepository(TelegramChatEntity)
         private readonly chatRepo: Repository<TelegramChatEntity>,
         private readonly botService: TelegramBotService,
-    ) { }
+    ) {
+        console.log('🤖 TelegramBotUpdate initialized');
+    }
+
     @Start()
     async startCommand(@Ctx() ctx: Context,
         @UpdateType() updateType: TelegrafUpdateType,

@@ -6,7 +6,6 @@ export class UnhandledExceptionLogger {
     constructor() {
         process.on('unhandledRejection', (reason) => {
             this.logger.error(reason);
-            // here you can do anything else
         });
     }
 }
